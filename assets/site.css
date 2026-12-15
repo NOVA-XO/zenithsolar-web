@@ -1382,18 +1382,6 @@ section {
   font-family: var(--display);
   color: var(--ink-faint);
 }
-.service-card .service-lead {
-  font-size: 0.85rem;
-  color: var(--ink);
-  font-weight: 500;
-  margin-bottom: 10px;
-}
-.service-card .service-scope {
-  margin-top: auto;
-  padding-top: 24px;
-  color: var(--ink-faint);
-  font-size: 0.76rem;
-}
 .service-action {
   display: flex;
   align-items: center;
@@ -1892,5 +1880,288 @@ section {
   }
   .trust-list li {
     padding-block: 20px;
+  }
+}
+
+/* 2026-12-15 — картын бүтэц, гар утсанд хураагдах хэсэг, хэмжсэн засвар */
+
+/* Бичвэр 12 px-ээс доошгүй; бие даасан холбоос 28 px, хүрэх дэлгэцэд 44 px */
+.filter-count,
+.gallery figcaption span,
+.field .optional {
+  font-size: max(12px, 0.75rem);
+}
+.filter-count {
+  opacity: 1;
+}
+.top .brand {
+  min-width: 44px;
+  min-height: 44px;
+}
+.hero-direct a,
+.trust-list li > a,
+.contact-details a:not(.text-link),
+.foot-cols nav a,
+.foot-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+.trust-list li > a {
+  margin-top: 3px;
+}
+
+/* ZA1 — үйлчилгээний карт: тайлбар, хүрээ, үйлдэл нэг задрах хэсэгт */
+.grid.services .service-card {
+  min-width: 0;
+  padding: 24px;
+}
+.service-card .service-top {
+  margin-bottom: 16px;
+}
+.service-card h3 {
+  margin: 0 0 16px;
+}
+.service-card .service-body,
+.service-card .service-body::details-content,
+.service-body-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.service-body-inner > p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+.service-card .scope-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: auto 0 0;
+  padding: 20px 0 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: max(12px, 0.8rem);
+  line-height: 1.6;
+}
+.service-card .scope-list li {
+  padding-left: 10px;
+  border-left: 2px solid var(--accent);
+}
+.service-action {
+  min-height: 44px;
+  margin-top: 20px;
+  padding-block: 12px;
+}
+.responsive-disclosure > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.responsive-disclosure[open] > summary {
+  margin-bottom: 12px;
+}
+
+/* ZA3 — тусгай зөвшөөрлийн карт: урт албан бичвэртэй ижил бүтэц */
+.licences {
+  align-items: stretch;
+}
+.licences > .licence {
+  height: auto;
+  min-height: 0;
+  padding: 24px;
+}
+.licence .code {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+}
+.licence h3 {
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+.licence-text {
+  width: 100%;
+  margin-bottom: 20px;
+}
+.licence .licence-text p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.licence .meta {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: max(12px, 0.8125rem);
+  line-height: 1.6;
+}
+
+/* ZA5 — бүтээгдэхүүний зураг: утсан дээр эвхэгдэнэ */
+.product-preview {
+  width: 100%;
+  max-width: 370px;
+  min-width: 0;
+  justify-self: center;
+}
+.product-preview .shot {
+  margin: 0;
+}
+
+@media (min-width: 761px) {
+  .responsive-disclosure > summary {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-image-link {
+    font-size: 0.75rem;
+  }
+  .grid.services {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .grid.services .service-card {
+    padding: 20px;
+  }
+  .service-card .service-top {
+    margin-bottom: 12px;
+  }
+  .service-card h3 {
+    margin-bottom: 8px;
+  }
+  .service-body > summary {
+    border-top: 1px solid var(--line);
+  }
+  .service-card .scope-list {
+    margin-top: 0;
+  }
+  .licences {
+    gap: 12px;
+  }
+  .licences > .licence {
+    padding: 20px;
+  }
+  .licence .code {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    font-size: 2rem;
+  }
+  .licence h3 {
+    margin-bottom: 8px;
+  }
+  .licence-text {
+    margin-bottom: 12px;
+  }
+  .licence .meta {
+    margin-top: 0;
+  }
+  #services,
+  #projects,
+  #process,
+  #about,
+  #licences,
+  #lineworks,
+  #faq,
+  #contact {
+    padding-block: 40px;
+  }
+  .head,
+  .section-top {
+    margin-bottom: 24px;
+  }
+  .hero-refresh .hero-layout {
+    gap: 24px;
+    padding-block: 32px;
+  }
+  .hero-refresh .hero-visual {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .steps {
+    gap: 20px;
+  }
+  .values {
+    margin-top: 20px;
+  }
+  .values > div {
+    padding-block: 16px;
+  }
+  .about-grid .about-photo {
+    overflow: hidden;
+    height: auto;
+    min-height: 0;
+    max-height: 220px;
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+  }
+  .about-grid .about-photo img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .product-preview {
+    max-width: none;
+    justify-self: stretch;
+  }
+  .product-preview > summary {
+    border-block: 1px solid var(--line);
+  }
+  .product-preview[open] > summary {
+    margin-bottom: 16px;
+  }
+  .contact-details {
+    gap: 20px;
+  }
+  .contact-details > div {
+    padding-bottom: 16px;
+  }
+  .foot .wrap.foot-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+  .foot-cols > .foot-about,
+  .foot-cols > .foot-contact,
+  .foot-cols > .foot-bottom {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (any-pointer: coarse), (max-width: 760px) {
+  .hero-direct a,
+  .trust-list li > a,
+  .contact-details a:not(.text-link),
+  .foot-cols nav a,
+  .foot-contact a,
+  .service-action,
+  .contact-copy,
+  .icon-btn,
+  .lightbox-arrow,
+  .mobile-contact,
+  .btn,
+  .filters button,
+  .responsive-disclosure > summary,
+  .faq-list summary {
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+  .icon-btn,
+  .lightbox-arrow {
+    min-width: 44px;
+  }
+  .foot-cols nav,
+  .foot-contact {
+    gap: 0;
+  }
+  .trust-list li > a {
+    margin-top: 0;
   }
 }

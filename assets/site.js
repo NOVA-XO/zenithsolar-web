@@ -8,10 +8,11 @@ import { buildEnquiry, CONTACT_EMAIL, SERVICE_LABELS } from "./enquiry.js";
   const galleryStatus = document.getElementById("gallery-status");
   let category = "all";
   let expanded = false;
-  const pageSize = 6;
+  const narrow = window.matchMedia("(max-width: 760px)");
+  const pageSize = () => (narrow.matches ? 3 : 6);
   function updateGallery() {
     const matching = figures.filter((figure) => category === "all" || figure.dataset.cat === category);
-    const shown = new Set(expanded ? matching : matching.slice(0, pageSize));
+    const shown = new Set(expanded ? matching : matching.slice(0, pageSize()));
     for (const figure of figures) figure.hidden = !shown.has(figure);
     gallery.classList.toggle("filtered", category !== "all");
     if (galleryStatus)
@@ -20,11 +21,11 @@ import { buildEnquiry, CONTACT_EMAIL, SERVICE_LABELS } from "./enquiry.js";
           ? matching.length + " зураг"
           : matching.length + " зургаас " + shown.size + "-г харуулж байна";
     if (more) {
-      more.hidden = matching.length <= pageSize;
+      more.hidden = matching.length <= pageSize();
       more.setAttribute("aria-expanded", String(expanded));
       more.textContent = expanded
         ? "Хурааж харах"
-        : "Бусад " + (matching.length - pageSize) + " зургийг үзэх";
+        : "Бусад " + (matching.length - pageSize()) + " зургийг үзэх";
     }
     return matching;
   }
@@ -46,14 +47,33 @@ import { buildEnquiry, CONTACT_EMAIL, SERVICE_LABELS } from "./enquiry.js";
     expanded = !expanded;
     const matching = updateGallery();
     if (expanded) {
-      matching[pageSize]?.focus({ preventScroll: true });
-      matching[pageSize]?.scrollIntoView({ behavior: "auto", block: "nearest" });
+      matching[pageSize()]?.focus({ preventScroll: true });
+      matching[pageSize()]?.scrollIntoView({ behavior: "auto", block: "nearest" });
     } else {
       matching[0]?.focus({ preventScroll: true });
       gallery.scrollIntoView({ behavior: "auto", block: "start" });
     }
   });
-  if (gallery) updateGallery();
+  if (gallery) {
+    updateGallery();
+    narrow.addEventListener?.("change", () => {
+      if (!expanded) updateGallery();
+    });
+  }
+
+  // Narrow screens start with these blocks closed; wide screens and no-script keep them open.
+  for (const details of document.querySelectorAll(".responsive-disclosure")) {
+    let narrowOpen = false;
+    const sync = () => {
+      if (narrow.matches && details.contains(document.activeElement)) narrowOpen = true;
+      details.open = narrow.matches ? narrowOpen : true;
+    };
+    details.addEventListener("toggle", () => {
+      if (narrow.matches) narrowOpen = details.open;
+    });
+    narrow.addEventListener?.("change", sync);
+    sync();
+  }
 
   const box = document.getElementById("lightbox");
   const big = box?.querySelector("img");
