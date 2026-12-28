@@ -2,7 +2,7 @@
 
 Зенит Солар ХХК-ийн танилцуулга сайт: эрчим хүчний зураг төсөл, угсралт, хэмжилт, Zenith LineWorks.
 
-**Сайт:** https://nova-xo.github.io/zenithsolar-web/ (домэйн `zenithsolar.mn` руу шилжүүлэхээр төлөвлөсөн)
+**Сайт:** https://zenithsolar.mn/ (GitHub Pages; өмнөх хаяг `nova-xo.github.io/zenithsolar-web` энд чиглэнэ)
 
 ## Бүрэлдэхүүн
 
@@ -52,6 +52,6 @@ Build алхам, runtime багцын хамаарал байхгүй. Брау
 ## Холбоо барих
 
 - zenithsolar.contact@gmail.com · +976 8885 2629
-- Zenith LineWorks: https://nova-xo.github.io/lineworks/
+- Zenith LineWorks: https://lineworks.zenithsolar.mn/
 
 © Зенит Солар ХХК
