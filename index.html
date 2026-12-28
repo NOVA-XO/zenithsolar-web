@@ -117,7 +117,17 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <section class="hero hero-refresh band-dark" aria-labelledby="hero-title">
+      <section class="hero hero-refresh hero-stage band-dark" aria-labelledby="hero-title">
+        <picture class="hero-panorama"
+          ><source srcset="assets/img/substation-dusk.webp" type="image/webp" />
+          <img
+            src="assets/img/substation-dusk.jpg"
+            width="889"
+            height="768"
+            alt="Үдшийн тэнгэрийн өмнөх дэд станцын хуваарилах байгууламж"
+            fetchpriority="high"
+            decoding="async"
+        /></picture>
         <div class="wrap hero-layout">
           <div class="hero-copy">
             <div class="eyebrow">Зенит Солар ХХК · Улаанбаатар</div>
@@ -134,24 +144,12 @@
               <a href="tel:+97688852629">+976 8885 2629</a><span>Зураг төсөл · Хэмжилт · Угсралт</span>
             </div>
           </div>
-          <figure class="hero-visual">
-            <picture
-              ><source srcset="assets/img/substation-dusk.webp" type="image/webp" />
-              <img
-                src="assets/img/substation-dusk.jpg"
-                width="889"
-                height="768"
-                alt="Үдшийн тэнгэрийн өмнөх дэд станцын хуваарилах байгууламж"
-                fetchpriority="high"
-                decoding="async"
-            /></picture>
-            <figcaption>
-              <span>Эрчим хүчний инженерчлэл</span><strong>Зураг төсөл ба талбайн ажлын уялдаа</strong>
-            </figcaption>
+          <div class="hero-note">
+            <p><span>Эрчим хүчний инженерчлэл</span><strong>Зураг төсөл ба талбайн ажлын уялдаа</strong></p>
             <a class="hero-image-link" href="#projects" aria-label="Ажлын чиглэлүүдийн зургийг үзэх"
               >Ажлын зургууд <span aria-hidden="true">↗</span></a
             >
-          </figure>
+          </div>
         </div>
       </section>
       <section class="trust trust-refresh" aria-label="Үйл ажиллагааны хүрээ">
@@ -161,8 +159,14 @@
               <strong>Зураг төсөл</strong><span>ТЗ-8 · ЗТ-6.3 · ЗТ-7.3</span
               ><a href="#licences">Тусгай зөвшөөрөл →</a>
             </li>
-            <li><strong>35 кВ хүртэл</strong><span>Гадна салбар шугам сүлжээний зураг төсөл</span></li>
-            <li><strong>5 МВт хүртэл</strong><span>Нарны цахилгаан станцын зураг төсөл</span></li>
+            <li>
+              <strong><span class="fact-number">35</span> кВ хүртэл</strong
+              ><span>Гадна салбар шугам сүлжээний зураг төсөл</span>
+            </li>
+            <li>
+              <strong><span class="fact-number">5</span> МВт хүртэл</strong
+              ><span>Нарны цахилгаан станцын зураг төсөл</span>
+            </li>
             <li><strong>Нэг багтай хамтрах</strong><span>Судалгаа, зураг төсөл, угсралтын уялдаа</span></li>
           </ul>
         </div>
@@ -412,7 +416,7 @@
                   alt="Металл тулгуур ба агаарын шугамын утас"
                   loading="lazy"
                   width="1215"
-                  height="911"
+                  height="800"
                   decoding="async"
               /></picture>
               <figcaption><span>ЦДАШ</span>Өндөр хүчдэлийн тулгуур</figcaption>
@@ -438,7 +442,7 @@
                   alt="Дэд станцын хуваарилах байгууламж ба портал"
                   loading="lazy"
                   width="1215"
-                  height="911"
+                  height="800"
                   decoding="async"
               /></picture>
               <figcaption><span>Дэд станц</span>Нээлттэй хуваарилах байгууламж</figcaption>
@@ -655,7 +659,7 @@
                 alt="Агаарын шугамын металл тулгуур доороос"
                 loading="lazy"
                 width="1215"
-                height="911"
+                height="800"
                 decoding="async"
               />
             </picture>
